@@ -1,0 +1,171 @@
+<Window x:Class="CRM.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="CRM" Height="560" Width="900" MinHeight="500" MinWidth="800"
+        Background="#F7F8FA">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#263238"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding" Value="5,2"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#C8D0D9"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="BorderBrush" Value="#C8D0D9"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding" Value="3,1"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="24"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="Margin" Value="0,0,4,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2563EB"/>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DC2626"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,6">
+            <TextBlock Text="CRM" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <TextBlock Text="Роль" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="RoleComboBox" Width="120" SelectionChanged="RoleComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Адмін" IsSelected="True"/>
+                    <ComboBoxItem Content="Менеджер"/>
+                </ComboBox>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,5">
+                    <TextBlock Text="Клієнти" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBox x:Name="SearchTextBox" DockPanel.Dock="Right" Width="190" ToolTip="Пошук"
+                             TextChanged="SearchTextBox_TextChanged"/>
+                </DockPanel>
+
+                <DataGrid x:Name="ClientsDataGrid" Grid.Row="1" AutoGenerateColumns="False"
+                          CanUserAddRows="False" IsReadOnly="True"
+                          SelectionMode="Single" SelectionChanged="ClientsDataGrid_SelectionChanged"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          RowHeight="27" FontSize="12" Background="White">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ПІБ" Binding="{Binding FullName}" Width="1.5*"/>
+                        <DataGridTextColumn Header="Тел." Binding="{Binding Phone}" Width="*"/>
+                        <DataGridTextColumn Header="Нар." Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width=".75*"/>
+                        <DataGridTextColumn Header="Інтерес" Binding="{Binding Interest}" Width="1.1*"/>
+                        <DataGridTextColumn Header="Ост. звернення" Binding="{Binding LastContact, StringFormat=dd.MM.yyyy HH:mm}" Width="1*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="76"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="ПІБ" VerticalAlignment="Center" Margin="0,0,6,5"/>
+                    <TextBox x:Name="FullNameTextBox" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Телефон" VerticalAlignment="Center" Margin="0,0,6,5"/>
+                    <TextBox x:Name="PhoneTextBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата нар." VerticalAlignment="Center" Margin="0,0,6,5"/>
+                    <DatePicker x:Name="BirthDatePicker" Grid.Row="2" Grid.Column="1" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Інтерес" VerticalAlignment="Center" Margin="0,0,6,5"/>
+                    <TextBox x:Name="InterestTextBox" Grid.Row="3" Grid.Column="1" Margin="0,0,0,5"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Звернення" VerticalAlignment="Center" Margin="0,0,6,5"/>
+                    <DatePicker x:Name="LastContactDatePicker" Grid.Row="4" Grid.Column="1" Margin="0,0,0,5"/>
+
+                    <WrapPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,2,0,5">
+                        <Button Content="Додати" Style="{StaticResource PrimaryButton}" Click="AddClientButton_Click"/>
+                        <Button x:Name="SaveClientButton" Content="Зберегти" Click="SaveClientButton_Click"/>
+                        <Button x:Name="DeleteClientButton" Content="Видалити" Style="{StaticResource DangerButton}" Click="DeleteClientButton_Click"/>
+                        <Button Content="Очистити" Click="ClearFormButton_Click"/>
+                    </WrapPanel>
+
+                    <StackPanel Grid.Row="6" Grid.ColumnSpan="2">
+                        <TextBlock Text="Коментарі" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                        <ListBox x:Name="CommentsListBox" MinHeight="95" MaxHeight="140" Margin="0,0,0,5"
+                                 SelectionChanged="CommentsListBox_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,3,0,4">
+                                        <TextBlock Text="{Binding Header}" FontWeight="SemiBold" Foreground="#334E68"/>
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <TextBox x:Name="NewCommentTextBox" Height="48" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto" Margin="0,0,0,5"/>
+
+                        <WrapPanel>
+                            <Button Content="Додати ком." Style="{StaticResource PrimaryButton}" Click="AddCommentButton_Click"/>
+                            <Button x:Name="SaveCommentButton" Content="Зберегти ком." Click="SaveCommentButton_Click"/>
+                            <Button x:Name="CancelCommentEditButton" Content="Скасувати" Click="CancelCommentEditButton_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
